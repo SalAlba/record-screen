@@ -1,0 +1,15 @@
+{
+  "languages": ["ar", "pl", "en"],
+  "frame": "none",
+  "fps": 60,
+  "cursor": true,
+  "brand": "#005B52",
+  "font": "Segoe UI",
+  "effects": {
+    "autoZoom": false,
+    "highlight": false,
+    "typingSound": false,
+    "clickSound": false,
+    "subtitles": false
+  }
+}

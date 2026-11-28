@@ -1,12 +1,22 @@
 {
   "name": "record-screen",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "private": true,
+  "description": "Automated tutorial video pipeline: Playwright + ElevenLabs + ffmpeg",
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC"
+  "scripts": {
+    "make": "node --env-file=.env src/cli.js make",
+    "record": "node --env-file=.env src/cli.js record",
+    "edit": "node --env-file=.env src/cli.js edit",
+    "frame": "node --env-file=.env src/cli.js frame",
+    "login": "node --env-file=.env src/cli.js login"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "playwright": "^1.65.1",
+    "pngjs": "^7.0.0"
+  }
 }
