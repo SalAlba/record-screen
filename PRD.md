@@ -145,6 +145,7 @@ All effects are off by default.
 ```
 
 - `device`: `desktop` or `mobile`. Desktop and mobile are separate tutorial files.
+- `pageZoom` (optional, 0.5–3, default 1): browser page zoom. The CSS viewport is divided by it and the device scale factor multiplied by it, so the video keeps its size and the page content is larger.
 - `login: true` starts with a saved session (`auth.json`).
 - `effects` overrides `config.json` effects for this tutorial.
 - Step `id` is required and unique; audio files are named by it.
