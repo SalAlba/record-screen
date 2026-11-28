@@ -1,5 +1,9 @@
 import { fileURLToPath } from 'node:url'
 
+export * from './constants/record.js'
+export * from './constants/edit.js'
+export * from './constants/frame.js'
+
 const env = process.env
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url)).replaceAll('\\', '/').replace(/\/$/, '')
@@ -70,3 +74,4 @@ export const ELEVENLABS = {
 }
 
 export const FFMPEG = { bin: 'ffmpeg', probe: 'ffprobe', preset: 'veryfast', errorTailLines: 20 }
+export const VIDEO = { codec: 'libx264', pixelFormat: 'yuv420p', crf: 18, audioCodec: 'aac', audioBitrate: '192k' }

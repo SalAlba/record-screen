@@ -28,8 +28,8 @@ Read `PRD.md` before any change. It is the source of truth for scope, config for
 ## Constants and env
 
 - `src/constants.js` is the only file that reads `process.env`.
-- All paths, defaults, ratios, device profiles and magic numbers live in `src/constants.js`.
-- Other files import from it. No hardcoded paths or numbers elsewhere.
+- All paths, defaults, ratios, device profiles and magic numbers live in `src/constants.js` or `src/constants/<module>.js` (module tuning values, no env).
+- `src/constants.js` re-exports every `src/constants/*.js` file. Other files import only from `src/constants.js`. No hardcoded paths or numbers elsewhere.
 - Never log or write secrets.
 
 ## Naming

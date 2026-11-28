@@ -296,7 +296,8 @@ Ratios:
 
 | File                     | Responsibility                        |
 | ------------------------ | ------------------------------------- |
-| `constants.js`           | Load `.env`, paths, ratios, defaults  |
+| `constants.js`           | Load `.env`, paths, ratios, defaults; re-exports `constants/*` |
+| `constants/<module>.js`  | Module tuning values (record, edit, frame) |
 | `cli.js`                 | Parse args (`node:util` `parseArgs`)  |
 | `pipeline.js`            | Run stages in order                   |
 | `config/load.js`         | Load and merge config + tutorial      |
