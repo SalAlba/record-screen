@@ -1,0 +1,36 @@
+{
+  "device": "desktop",
+  "login": true,
+  "steps": [
+    {
+      "id": "open",
+      "goto": "https://biz.naanaa.app/#/services",
+      "say": { "ar": "افتح صفحة الخدمات." }
+    },
+    {
+      "id": "add",
+      "click": "text=إضافة خدمة",
+      "say": { "ar": "اضغط على إضافة خدمة." }
+    },
+    {
+      "id": "name",
+      "fill": ["#name", "قص aaa"],
+      "say": { "ar": "اكتب اسم الخدمة." }
+    },
+    {
+      "id": "category",
+      "select": ["#category_id", "قص وتصفيف الشعر"],
+      "pause": 800,
+      "say": { "ar": "اختر الفئة." }
+    },
+    {
+      "id": "scroll-save",
+      "scroll": "text=إنشاء الخدمة"
+    },
+    {
+      "id": "save",
+      "click": "text=إنشاء الخدمة",
+      "say": { "ar": "اضغط حفظ." }
+    }
+  ]
+}
