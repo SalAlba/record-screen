@@ -29,6 +29,12 @@ export const BUILD_FILES = {
   graph: 'graph.txt',
   subtitles: 'subtitles.ass',
   error: 'error.png',
+  frameGraph: 'frame-graph.txt',
+  frameBackground: 'frame-background.png',
+  frameShadow: 'frame-shadow.png',
+  frameChrome: 'frame-chrome.png',
+  frameMask: 'frame-mask.png',
+  frameImage: 'frame-image.png',
 }
 
 export const FILE_EXTENSIONS = { tutorial: '.json', audio: '.mp3', video: '.mp4', frameConfig: 'frame.json' }

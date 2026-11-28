@@ -31,3 +31,11 @@ export const probeDuration = async (path) => {
   if (Number.isNaN(seconds)) throw new Error(`Could not read duration of ${path}. Check the file is valid media.`)
   return seconds
 }
+
+export const probeVideo = async (path) => {
+  const args = ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate', '-of', 'json', quotePath(path)]
+  const { stdout } = await runShell([FFMPEG.probe, ...args].join(' '))
+  const stream = JSON.parse(stdout).streams?.[0]
+  if (!stream?.width) throw new Error(`Could not read the video size of ${path}. Check the file is a valid video.`)
+  return { width: stream.width, height: stream.height, fps: stream.r_frame_rate }
+}

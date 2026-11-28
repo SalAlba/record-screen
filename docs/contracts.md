@@ -101,6 +101,7 @@ Written by `record/run.js` to `build/<tutorial>/<lang>/timeline.json`. Read by `
 | `ffmpeg.js`| `quotePath(path)`                             | `"c:/forward/slashes"`           |
 |            | `runFfmpeg(args)`                             | Promise<void>; adds `-y -hide_banner -loglevel error` |
 |            | `probeDuration(path)`                         | Promise<seconds>                 |
+|            | `probeVideo(path)`                            | Promise<{ width, height, fps }>; `fps` is ffprobe's `r_frame_rate` string, e.g. `'30/1'` |
 | `log.js`   | `logInfo(msg)`, `logStep(stepId, msg)`, `logSuccess(msg)`, `logWarn(msg)`, `logError(msg)` | void |
 
 ## `cli.js`, `pipeline.js` (done)
