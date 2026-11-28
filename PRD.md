@@ -201,25 +201,31 @@ Free ElevenLabs plan has no commercial license; use a paid plan for published vi
 - Capture via CDP `Page.startScreencast`; frames saved as JPEG with timestamps.
 - Injected overlay: cursor (desktop) or touch dot (mobile), click ripple, highlight ring (if `highlight` effect on).
 - Blur applied in page via CSS `filter`.
-- Writes `timeline.json`:
+- Encodes the frames to `raw.mp4` at constant `fps`.
+- Writes `timeline.json` (full schema in `docs/contracts.md`):
 
 ```json
 {
+  "tutorial": "login-desktop",
+  "lang": "ar",
+  "device": "desktop",
   "fps": 60,
   "viewport": { "width": 1920, "height": 1080 },
   "duration": 14.2,
-  "steps": [{ "id": "email", "start": 2.1, "end": 4.9, "box": { "x": 0, "y": 0, "width": 0, "height": 0 }, "audio": "path" }],
-  "zooms": [{ "start": 2.3, "hold": 1.5, "scale": 1.8, "box": {} }],
+  "steps": [{ "id": "email", "action": "fill", "start": 2.1, "end": 4.9, "box": { "x": 0, "y": 0, "width": 0, "height": 0 }, "text": "...", "audio": "path", "audioDuration": 2.2 }],
+  "zooms": [{ "stepId": "email", "start": 2.3, "hold": 1.5, "scale": 1.8, "box": {} }],
   "keys": [2.9, 3.0],
   "clicks": [2.5]
 }
 ```
 
+Times are seconds from the first frame; boxes are in video pixels.
+
 - On failure: screenshot `build/<tutorial>/<lang>/error.png`, log step id, exit 1.
 
 ## 11. Edit stage
 
-- Builds video from frames at configured fps.
+- Reads `raw.mp4` and `timeline.json`.
 - Applies step zooms and, if `autoZoom` is on, zoom to every target.
 - Adds subtitles (ASS) if `subtitles` is on.
 - Mixes voice clips at step start times, plus typing/click sounds if on.
