@@ -52,8 +52,13 @@ const extraFactor = (zoom) => `${round(zoom.scale - 1)}*${progressExpression(zoo
 
 const sizeExpression = (zooms, size) => `trunc(${size}*(1+${sumOver(zooms, extraFactor)})/2)*2`
 
-const offsetExpression = (zooms, centerOf, inputSize, outputSize, size) =>
-  sumOver(zooms, (zoom) => `clip(${round(centerOf(zoom))}*${inputSize}/${size}-${outputSize}/2,0,${inputSize}-${outputSize})`)
+const scaledSize = (zoom, size) => `trunc(${size}*(1+${extraFactor(zoom)})/2)*2`
+
+const offsetExpression = (zooms, centerOf, size) =>
+  sumOver(zooms, (zoom) => {
+    const scaled = scaledSize(zoom, size)
+    return `clip(${round(centerOf(zoom))}*${scaled}/${size}-${size / 2},0,${scaled}-${size})`
+  })
 
 const centerX = (zoom) => zoom.box.x + zoom.box.width / 2
 const centerY = (zoom) => zoom.box.y + zoom.box.height / 2
@@ -63,7 +68,7 @@ export const buildZoomFilter = (zooms, viewport) => {
   if (valid.length === 0) return null
   const { width, height } = viewport
   const scale = `scale=w='${sizeExpression(valid, width)}':h='${sizeExpression(valid, height)}':eval=frame`
-  const x = offsetExpression(valid, centerX, 'iw', 'ow', width)
-  const y = offsetExpression(valid, centerY, 'ih', 'oh', height)
+  const x = offsetExpression(valid, centerX, width)
+  const y = offsetExpression(valid, centerY, height)
   return `${scale},crop=w=${width}:h=${height}:x='${x}':y='${y}'`
 }

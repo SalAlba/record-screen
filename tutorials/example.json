@@ -15,6 +15,7 @@
     {
       "id": "name",
       "fill": ["#name", "قص aaa"],
+      "zoom": { "target": "#name", "scale": 1.8, "hold": 1500 },
       "say": { "ar": "اكتب اسم الخدمة." }
     },
     {
