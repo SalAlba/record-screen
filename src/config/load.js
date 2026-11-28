@@ -1,5 +1,5 @@
 import { basename } from 'node:path'
-import { DEVICES, FILE_EXTENSIONS, FRAME_NONE, PATHS, STEP_ACTIONS, STEP_MODIFIERS } from '../constants.js'
+import { DEVICES, FILE_EXTENSIONS, FRAME_NONE, PAGE_ZOOM, PATHS, STEP_ACTIONS, STEP_MODIFIERS } from '../constants.js'
 import { fileExists, readJson, toPosixPath, tutorialPath } from '../utils/files.js'
 
 const STEP_KEYS = ['id', 'say', ...STEP_ACTIONS, ...STEP_MODIFIERS]
@@ -31,12 +31,18 @@ const findStepError = (step, index, seenIds) => {
   return null
 }
 
+const isValidPageZoom = (zoom) =>
+  zoom === undefined || (typeof zoom === 'number' && zoom >= PAGE_ZOOM.min && zoom <= PAGE_ZOOM.max)
+
 export const validateTutorial = (tutorial, name) => {
   if (!DEVICES[tutorial.device]) {
     throw new Error(`Tutorial "${name}": "device" must be one of ${Object.keys(DEVICES).join(', ')}.`)
   }
   if (!Array.isArray(tutorial.steps) || tutorial.steps.length === 0) {
     throw new Error(`Tutorial "${name}": "steps" must be a non-empty array.`)
+  }
+  if (!isValidPageZoom(tutorial.pageZoom)) {
+    throw new Error(`Tutorial "${name}": "pageZoom" must be a number from ${PAGE_ZOOM.min} to ${PAGE_ZOOM.max}, e.g. 1.5 for 150%.`)
   }
   const seenIds = new Set()
   for (const [index, step] of tutorial.steps.entries()) {
@@ -70,6 +76,7 @@ export const loadJob = async (args) => {
     ratio: args.ratio,
     dry: args.dry,
     device: tutorial.device,
+    pageZoom: tutorial.pageZoom ?? PAGE_ZOOM.default,
     login: tutorial.login === true,
     fps: config.fps,
     cursor: config.cursor,

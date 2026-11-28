@@ -99,6 +99,7 @@ One tutorial file = one video. The file name is the tutorial name: `tutorials/ex
 | Setting | Values | Required | What it does |
 | --- | --- | --- | --- |
 | `device` | `"desktop"` or `"mobile"` | yes | `desktop`: 1920×1080 screen with a mouse cursor. `mobile`: iPhone 14 Pro screen with a touch dot. |
+| `pageZoom` | a number from `0.5` to `3` | no (default `1`) | Browser zoom for the whole page, like Ctrl and +. `1.5` = 150%: all text and buttons are 50% bigger. The video size and sharpness stay the same. The cursor also gets bigger. |
 | `login` | `true` or `false` | no (default `false`) | `true`: start already logged in. The login is saved in `auth.json` and reused for 50 minutes, then the tool logs in again with the details from `.env`. |
 | `effects` | same object as in `config.json` | no | Turns effects on or off **for this video only**. You only need to write the effects you want to change. |
 | `steps` | a list of steps | yes | What happens in the video, in order. At least one step. |

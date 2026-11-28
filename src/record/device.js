@@ -1,5 +1,5 @@
 import { devices } from 'playwright'
-import { DEVICES } from '../constants.js'
+import { DEVICES, PAGE_ZOOM } from '../constants.js'
 
 const toEven = (value) => Math.floor(value / 2) * 2
 
@@ -10,8 +10,15 @@ const mobileOptions = () => {
 
 export const isTouchDevice = (job) => DEVICES[job.device].touch
 
-export const contextOptionsFor = (job) =>
-  job.device === 'mobile' ? mobileOptions() : { viewport: DEVICES.desktop.viewport }
+const baseOptionsFor = (job) =>
+  job.device === 'mobile' ? mobileOptions() : { viewport: DEVICES.desktop.viewport, deviceScaleFactor: 1 }
+
+export const contextOptionsFor = (job) => {
+  const options = baseOptionsFor(job)
+  const zoom = job.pageZoom ?? PAGE_ZOOM.default
+  const viewport = { width: Math.round(options.viewport.width / zoom), height: Math.round(options.viewport.height / zoom) }
+  return { ...options, viewport, deviceScaleFactor: options.deviceScaleFactor * zoom }
+}
 
 export const scaleFor = (job) => contextOptionsFor(job).deviceScaleFactor ?? 1
 

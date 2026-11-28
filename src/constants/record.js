@@ -2,6 +2,7 @@ export const STEP_ACTIONS = ['goto', 'click', 'fill', 'select', 'hover', 'press'
 export const STEP_MODIFIERS = ['waitFor', 'pause', 'zoom', 'blur']
 
 export const ACTION_TIMEOUT_MS = 15000
+export const PAGE_ZOOM = { default: 1, min: 0.5, max: 3 }
 export const CAPTURE = { format: 'jpeg', quality: 90, everyNthFrame: 1 }
 export const CURSOR = { moveMs: 600, moveSteps: 30, size: 28, touchDotSize: 44, rippleMs: 450 }
 export const TYPING = { delayMs: 70 }
