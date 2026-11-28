@@ -37,6 +37,8 @@ record  →  edit  →  frame
 | edit   | `raw.mp4`, `timeline.json`, audio | `build/<tutorial>/<lang>/edited.mp4`               |
 | frame  | `edited.mp4`, frame folder, ratio | `output/<tutorial>-<lang>-<ratio>.mp4`             |
 
+In output file names the ratio colon becomes `x` (`9:16` → `9x16`), because Windows does not allow `:` in file names.
+
 Each stage reads only files written by the previous stage. Later stages (intro/outro, music) are added to the list without changing existing ones.
 
 ## 5. Commands
