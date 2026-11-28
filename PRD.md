@@ -46,13 +46,14 @@ Each stage reads only files written by the previous stage. Later stages (intro/o
 ```bash
 pnpm make <tutorial> --lang ar --frame teal --ratio 9:16
 pnpm record <tutorial> --lang ar
-pnpm edit <tutorial> --lang ar
+pnpm run edit <tutorial> --lang ar
 pnpm frame <tutorial> --lang ar --frame teal --ratio 1:1
-pnpm login
+pnpm run login
 pnpm make <tutorial> --lang ar --dry
 ```
 
 - `make` runs all stages.
+- `edit` and `login` need `pnpm run`, because `pnpm edit` and `pnpm login` are built-in pnpm commands.
 - `--dry` runs the steps in the browser without capture or ffmpeg, to test selectors.
 - `--lang` defaults to the first language in `config.json`.
 - `--frame` defaults to `config.json` `frame`; `none` skips the frame stage.
@@ -265,7 +266,7 @@ Ratios:
 
 ## 13. Login
 
-- `pnpm login` logs in headless and saves `auth.json` (cookies + localStorage).
+- `pnpm run login` logs in headless and saves `auth.json` (cookies + localStorage).
 - Tutorials with `login: true` reuse `auth.json` if younger than 50 minutes, otherwise log in again.
 
 ## 14. Requirements

@@ -68,7 +68,7 @@ Implement v1 in this order. One step = one commit.
 2. `src/constants.js`, `src/utils/*`
 3. `src/cli.js`, `src/pipeline.js` (stages as stubs)
 4. `src/config/load.js`
-5. `src/auth/*`, `pnpm login`
+5. `src/auth/*`, `pnpm run login`
 6. `src/audio/*` (folder, cache, ElevenLabs, tags)
 7. `src/record/browser.js`, `capture.js`, `overlay.js`, `cursor.js`
 8. `src/record/actions.js`, `modifiers.js`, `run.js`, `timeline.json`
@@ -109,9 +109,9 @@ After each step: run the checks from Workflow, then commit.
 ```bash
 pnpm make <tutorial> --lang ar --frame teal --ratio 9:16
 pnpm record <tutorial> --lang ar
-pnpm edit <tutorial> --lang ar
+pnpm run edit <tutorial> --lang ar
 pnpm frame <tutorial> --lang ar --frame teal --ratio 1:1
-pnpm login
+pnpm run login
 pnpm make <tutorial> --lang ar --dry
 ```
 
