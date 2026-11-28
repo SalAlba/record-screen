@@ -166,7 +166,7 @@ Written by `record/run.js` to `build/<tutorial>/<lang>/timeline.json`. Read by `
 
 | File           | Export                                 | Returns                                             |
 | -------------- | -------------------------------------- | --------------------------------------------------- |
-| `zoom.js`      | `collectZooms(timeline, effects)`      | Zoom[]: step zooms, plus one per step box when `autoZoom` |
+| `zoom.js`      | `collectZooms(timeline, effects)`      | Zoom[] sorted, non-overlapping: step zooms, plus one per step box without a step zoom when `autoZoom`; a zoom starting before the previous one ends is dropped |
 |                | `buildZoomFilter(zooms, viewport)`     | filter string for one video stream, output size = viewport |
 | `subtitles.js` | `writeSubtitles(timeline, job)`        | Promise<path \| null>; `subtitles.ass`, `null` when no text |
 | `audio-mix.js` | `buildAudioMix(timeline, effects)`     | `{ inputs: string[], filter, label } \| null`; `inputs` are quoted paths after video input 0, `label` is the mixed output pad |
