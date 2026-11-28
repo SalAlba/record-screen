@@ -1,13 +1,12 @@
+import { logInAndSave } from './auth/login.js'
 import { loadJob } from './config/load.js'
 import { STAGES } from './constants.js'
-import { logInfo, logSuccess, logWarn } from './utils/log.js'
+import { runEdit } from './edit/run.js'
+import { runFrame } from './frame/run.js'
+import { runRecord } from './record/run.js'
+import { logInfo, logSuccess } from './utils/log.js'
 
-const runLoginStub = async () => logWarn('login: not implemented yet')
-const runRecordStub = async (job) => logWarn(`record: not implemented yet (${job.name}, ${job.lang})`)
-const runEditStub = async (job) => logWarn(`edit: not implemented yet (${job.name}, ${job.lang})`)
-const runFrameStub = async (job) => logWarn(`frame: not implemented yet (${job.name}, ${job.frame}, ${job.ratio})`)
-
-const STAGE_RUNNERS = { record: runRecordStub, edit: runEditStub, frame: runFrameStub }
+const STAGE_RUNNERS = { record: runRecord, edit: runEdit, frame: runFrame }
 
 export const selectStages = (command, dry) => {
   if (dry) return ['record']
@@ -15,12 +14,18 @@ export const selectStages = (command, dry) => {
   return [command]
 }
 
+const runLogin = async () => {
+  const path = await logInAndSave()
+  logSuccess(`login saved to ${path}`)
+}
+
 export const runPipeline = async (args) => {
-  if (args.command === 'login') return runLoginStub()
+  if (args.command === 'login') return runLogin()
   const job = await loadJob(args)
+  const mode = job.dry ? ' (dry)' : ''
   for (const stage of selectStages(args.command, args.dry)) {
-    logInfo(`${stage} → ${job.name} [${job.lang}]`)
+    logInfo(`${stage}${mode} → ${job.name} [${job.lang}]`)
     await STAGE_RUNNERS[stage](job)
   }
-  logSuccess(`${args.command} done`)
+  logSuccess(`${args.command}${mode} done`)
 }
