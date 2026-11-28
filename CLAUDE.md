@@ -79,6 +79,15 @@ Implement v1 in this order. One step = one commit.
 
 After each step: run the checks from Workflow, then commit.
 
+## Subagents
+
+- Steps 1–4 are done by the main agent, sequentially. In step 3 the main agent also writes `docs/contracts.md`: every exported function signature per module and the `timeline.json` schema.
+- Steps 5, 6, 7–8, 10 and 11 run in parallel with the `module-builder` subagent, one module folder each.
+- Subagents never commit and never edit outside their folder.
+- The main agent runs `code-reviewer` on each finished module, fixes issues, then commits that module alone.
+- Steps 9 and 12 and the final integration are done by the main agent after all modules are committed.
+- If two modules need a shared change, the main agent makes it in `constants.js` or `utils/`, commits it first, then continues.
+
 ## Git
 
 - Conventional Commits: `type(scope): short summary`, lowercase, imperative, max 72 chars.
