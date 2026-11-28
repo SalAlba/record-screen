@@ -1,0 +1,52 @@
+{
+    "permissions": {
+        "allow": [
+            "Read",
+            "Edit",
+            "Write",
+            "Glob",
+            "Grep",
+            "Bash(pnpm install)",
+            "Bash(pnpm make:*)",
+            "Bash(pnpm record:*)",
+            "Bash(pnpm edit:*)",
+            "Bash(pnpm frame:*)",
+            "Bash(pnpm login)",
+            "Bash(pnpm exec playwright install:*)",
+            "Bash(node:*)",
+            "Bash(ffmpeg:*)",
+            "Bash(ffprobe:*)",
+            "Bash(git status:*)",
+            "Bash(git diff:*)",
+            "Bash(git log:*)",
+            "Bash(git add:*)",
+            "Bash(git commit:*)",
+            "Bash(mkdir:*)",
+            "Bash(ls:*)",
+            "Bash(wc:*)"
+        ],
+        "ask": [
+            "Bash(pnpm add:*)",
+            "Bash(pnpm remove:*)",
+            "Bash(git push:*)",
+            "Bash(git checkout:*)",
+            "Bash(git branch:*)",
+            "Bash(rm:*)",
+            "WebFetch"
+        ],
+        "deny": [
+            "Read(./.env)",
+            "Read(./.env.*)",
+            "Read(./auth.json)",
+            "Edit(./.env)",
+            "Edit(./auth.json)",
+            "Bash(git push --force:*)",
+            "Bash(git push -f:*)",
+            "Bash(git reset --hard:*)",
+            "Bash(git clean:*)",
+            "Bash(rm -rf:*)",
+            "Bash(curl:*)",
+            "Bash(wget:*)"
+        ]
+    }
+}
