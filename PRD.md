@@ -54,7 +54,7 @@ pnpm make <tutorial> --lang ar --dry
 
 - `make` runs all stages.
 - `edit` and `login` need `pnpm run`, because `pnpm edit` and `pnpm login` are built-in pnpm commands.
-- `--dry` runs the steps in the browser without capture or ffmpeg, to test selectors.
+- `--dry` runs the steps in the browser without capture, audio or ffmpeg, to test selectors. It writes no build files (no `error.png`); with `login: true` it may refresh `auth.json`.
 - `--lang` defaults to the first language in `config.json`.
 - `--frame` defaults to `config.json` `frame`; `none` skips the frame stage.
 - `--ratio` defaults to `16:9`.
@@ -160,7 +160,7 @@ One main action per step, plus optional modifiers.
 | `click`  | selector                     | Move cursor, click                  |
 | `fill`   | `[selector, text]`           | Move, click, clear, type            |
 | `select` | `[selector, value or label]` | Native `<select>`                   |
-| `hover`  | selector                     | Move cursor                         |
+| `hover`  | selector                     | Move cursor (desktop only)          |
 | `press`  | key                          | e.g. `Enter`, `Escape`, `Control+S` |
 | `scroll` | selector or pixels           | Smooth scroll                       |
 | `drag`   | `[from, to]`                 | Mouse drag                          |

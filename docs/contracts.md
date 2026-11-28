@@ -160,6 +160,8 @@ Written by `record/run.js` to `build/<tutorial>/<lang>/timeline.json`. Read by `
 |                | `collectZoom(ctx, step, start)`          | Promise<Zoom \| null>; box in CSS px              |
 | `run.js`       | `runRecord(job)`                         | Promise<Timeline \| null>; writes `raw.mp4` + `timeline.json`; `null` in dry mode; `error.png` + throw on failure |
 
+`overlay.js` also exports `showTouchDot(page, point)`. Internal helpers (not used outside `record/`): `overlay-script.js`, `device.js`, `targets.js`, `pointer.js`, `scroll.js`, `step.js`, `timeline.js`, `timing.js`. `launchBrowser` passes `--force-device-scale-factor` so mobile frames are captured at device resolution; `scale` is that factor. `hover` throws on mobile.
+
 `run.js` resolves audio before opening the browser (skipped in dry mode), calls `ensureSession()` when `job.login`, and converts CSS px boxes to video px with `session.scale`. Step duration = max(action time, `audioDuration` + `STEP_TIMING.voicePaddingMs`); silent steps last `STEP_TIMING.silentStepMs` + `pause`.
 
 ## `edit/`
