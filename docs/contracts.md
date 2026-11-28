@@ -183,3 +183,5 @@ Written by `record/run.js` to `build/<tutorial>/<lang>/timeline.json`. Read by `
 |                    | `renderSvg(svgPath, size, path)`         | Promise<path> PNG                               |
 | `detect-screen.js` | `detectScreen(pngPath)`                  | Promise<Box & { radius: 0 }> transparent area   |
 | `run.js`           | `runFrame(job)`                          | Promise<path> in `output/`; `frame: 'none'` copies `edited.mp4` at native size |
+
+Internal helpers (not used outside `frame/`): `validate.js` (`validateFrame`), `html-shot.js` (`shootHtml`), `mask.js` (`renderMask`, `renderShadow`), `image-size.js` (`readImageSize`, `isSvg`), `graph.js` (`buildInputs`, `buildFilter`), `assets.js` (`framePaths`, `renderAssets`), `layout.js` also exports `chromeHeightFor`, `contentBox`. `computeLayout` reads `frame.imageSize` (natural image size), set by `run.js` when the frame has an `image`. Inside a screen rect the video is cover-scaled; the shadow applies only without `image`.
