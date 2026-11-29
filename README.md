@@ -32,6 +32,18 @@ pnpm run login                                     # save a session to auth.json
 
 Output: `output/<tutorial>-<lang>-<ratio>.mp4` (e.g. `example-ar-16x9.mp4`). Intermediate files: `build/<tutorial>/<lang>/`.
 
+## Inspecting a page
+
+```bash
+pnpm inspect "https://biz.naanaa.app/#/services"
+pnpm inspect "https://biz.naanaa.app/#/services" --device mobile
+pnpm inspect "https://biz.naanaa.app/#/services" --after tutorials/example.json
+```
+
+Lists the visible elements with a selector you can use in a tutorial, and saves `build/inspect/<slug>.json` and `.png`. `--after` replays the tutorial steps first, for real: clicks that save or delete will happen. The `make-tutorial` skill (`.claude/skills/`) uses this command.
+
+Files for `upload` steps go in `assets/<tutorial>/`.
+
 ## Writing a tutorial
 
 `tutorials/<name>.json`:

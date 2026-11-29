@@ -3,6 +3,7 @@ import { loadJob } from './config/load.js'
 import { STAGES } from './constants.js'
 import { runEdit } from './edit/run.js'
 import { runFrame } from './frame/run.js'
+import { runInspect } from './inspect/run.js'
 import { runRecord } from './record/run.js'
 import { logInfo, logSuccess } from './utils/log.js'
 
@@ -21,6 +22,7 @@ const runLogin = async () => {
 
 export const runPipeline = async (args) => {
   if (args.command === 'login') return runLogin()
+  if (args.command === 'inspect') return runInspect({ url: args.tutorial, device: args.device, after: args.after })
   const job = await loadJob(args)
   const mode = job.dry ? ' (dry)' : ''
   for (const stage of selectStages(args.command, args.dry)) {

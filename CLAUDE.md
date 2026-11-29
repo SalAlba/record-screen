@@ -76,6 +76,7 @@ Implement v1 in this order. One step = one commit.
 10. `src/edit/*` voice mix, then zoom, then subtitles, then sounds
 11. `src/frame/*` background + padding, then browser chrome, then PNG/SVG + auto screen, then ratios
 12. `tutorials/example.json`, README usage
+13. `src/inspect/*`, `pnpm inspect`
 
 After each step: run the checks from Workflow, then commit.
 
@@ -85,6 +86,7 @@ After each step: run the checks from Workflow, then commit.
 - Steps 5, 6, 7–8, 10 and 11 run in parallel with the `module-builder` subagent, one module folder each.
 - Subagents never commit and never edit outside their folder.
 - The main agent runs `code-reviewer` on each finished module, fixes issues, then commits that module alone.
+- Step 13 can run in parallel with the modules (folder `inspect`).
 - Steps 9 and 12 and the final integration are done by the main agent after all modules are committed.
 - If two modules need a shared change, the main agent makes it in `constants.js` or `utils/`, commits it first, then continues.
 
@@ -92,7 +94,7 @@ After each step: run the checks from Workflow, then commit.
 
 - Conventional Commits: `type(scope): short summary`, lowercase, imperative, max 72 chars.
 - Types: `feat`, `fix`, `refactor`, `docs`, `chore`, `test`, `perf`, `style`, `build`.
-- Scope = module folder: `record`, `edit`, `frame`, `audio`, `auth`, `config`, `cli`, `utils`.
+- Scope = module folder: `record`, `edit`, `frame`, `audio`, `auth`, `config`, `cli`, `utils`, `inspect`, `tutorials`.
 - Examples:
   - `feat(audio): add elevenlabs fallback with cache`
   - `fix(record): wait for selector before zoom`
@@ -117,7 +119,7 @@ pnpm make <tutorial> --lang ar --dry
 
 ## Git-ignored
 
-`.env`, `auth.json`, `.cache/`, `build/`, `output/`, `audio/`, `video/`, `node_modules/`
+`.env`, `auth.json`, `.cache/`, `build/`, `output/`, `audio/`, `assets/`, `video/`, `node_modules/`
 
 ## Permissions
 

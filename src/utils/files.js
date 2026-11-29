@@ -38,5 +38,7 @@ export const buildDir = (tutorial, lang) => `${PATHS.build}/${tutorial}/${lang}`
 
 export const buildPath = (tutorial, lang, key) => `${buildDir(tutorial, lang)}/${BUILD_FILES[key]}`
 
+export const inspectPath = (slug, extension) => `${PATHS.inspect}/${slug}${extension}`
+
 export const outputPath = (tutorial, lang, ratio) =>
   `${PATHS.output}/${tutorial}-${lang}-${ratio.replace(':', 'x')}${FILE_EXTENSIONS.video}`

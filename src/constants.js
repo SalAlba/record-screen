@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 export * from './constants/record.js'
 export * from './constants/edit.js'
 export * from './constants/frame.js'
+export * from './constants/inspect.js'
 
 const env = process.env
 
@@ -17,6 +18,7 @@ export const PATHS = {
   ttsCache: `${ROOT}/.cache/tts`,
   build: `${ROOT}/build`,
   output: `${ROOT}/output`,
+  inspect: `${ROOT}/build/inspect`,
   auth: `${ROOT}/auth.json`,
 }
 
@@ -37,10 +39,10 @@ export const BUILD_FILES = {
   frameImage: 'frame-image.png',
 }
 
-export const FILE_EXTENSIONS = { tutorial: '.json', audio: '.mp3', video: '.mp4', frameConfig: 'frame.json' }
+export const FILE_EXTENSIONS = { tutorial: '.json', audio: '.mp3', video: '.mp4', frameConfig: 'frame.json', data: '.json', screenshot: '.png' }
 export const SFX_FILES = { type: 'type.wav', click: 'click.wav' }
 
-export const COMMANDS = ['make', 'record', 'edit', 'frame', 'login']
+export const COMMANDS = ['make', 'record', 'edit', 'frame', 'login', 'inspect']
 export const STAGES = ['record', 'edit', 'frame']
 
 export const FRAME_NONE = 'none'
@@ -53,6 +55,7 @@ export const RATIOS = {
   '4:5': { width: 1080, height: 1350 },
 }
 
+export const DEFAULT_DEVICE = 'desktop'
 export const DEVICES = {
   desktop: { viewport: { width: 1920, height: 1080 }, touch: false },
   mobile: { profile: 'iPhone 14 Pro', touch: true },
