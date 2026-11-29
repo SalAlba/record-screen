@@ -12,7 +12,8 @@
     "record": "node --env-file=.env src/cli.js record",
     "edit": "node --env-file=.env src/cli.js edit",
     "frame": "node --env-file=.env src/cli.js frame",
-    "login": "node --env-file=.env src/cli.js login"
+    "login": "node --env-file=.env src/cli.js login",
+    "inspect": "node --env-file=.env src/cli.js inspect"
   },
   "license": "UNLICENSED",
   "dependencies": {

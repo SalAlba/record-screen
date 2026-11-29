@@ -164,6 +164,16 @@ Written by `record/run.js` to `build/<tutorial>/<lang>/timeline.json`. Read by `
 
 `run.js` resolves audio before opening the browser (skipped in dry mode), calls `ensureSession()` when `job.login`, and converts CSS px boxes to video px with `session.scale`. Step duration = max(action time, `audioDuration` + `STEP_TIMING.voicePaddingMs`); silent steps last `STEP_TIMING.silentStepMs` + `pause`.
 
+## `inspect/`
+
+| File          | Export                                   | Returns                                                   |
+| ------------- | ---------------------------------------- | --------------------------------------------------------- |
+| `elements.js` | `collectElements(page)`                  | Promise<[{ tag, text, selector, box }]>, box in CSS px    |
+| `describe.js` | `describeElement(element, maxTextLength)`| runs in the page; `{ tag, text, candidates }`             |
+| `replay.js`   | `replaySteps(session, job)`              | Promise<void>; actions and `waitFor`, no `pause`          |
+|               | `waitForSettle(page)`                    | Promise<void>; network idle or `INSPECT.settleTimeoutMs`  |
+| `run.js`      | `runInspect({ url, device, after })`     | Promise<void>; table, `build/inspect/<slug>.json` + `.png` |
+
 ## `edit/`
 
 | File           | Export                                 | Returns                                             |
