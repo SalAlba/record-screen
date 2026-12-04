@@ -1,8 +1,9 @@
-.env
-auth.json
-.cache/
-build/
-output/
-audio/
-video/
-node_modules/
+/.env
+/auth.json
+/.cache/
+/build/
+/output/
+/audio/
+/assets/
+/video/
+/node_modules/

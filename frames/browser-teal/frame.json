@@ -1,0 +1,6 @@
+{
+  "background": { "type": "gradient", "colors": ["#0a6fb7", "#00c3bc"], "angle": 45 },
+  "padding": 0,
+  "image": "frame.png",
+  "screen": "auto"
+}

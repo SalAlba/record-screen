@@ -23,7 +23,11 @@
             "Bash(git commit:*)",
             "Bash(mkdir:*)",
             "Bash(ls:*)",
-            "Bash(wc:*)"
+            "Bash(wc:*)",
+            "Bash(grep:*)",
+            "Bash(cat:*)",
+            "Bash(head:*)",
+            "Bash(find:*)"
         ],
         "ask": [
             "Bash(pnpm add:*)",

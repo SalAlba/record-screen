@@ -28,8 +28,8 @@ Read `PRD.md` before any change. It is the source of truth for scope, config for
 ## Constants and env
 
 - `src/constants.js` is the only file that reads `process.env`.
-- All paths, defaults, ratios, device profiles and magic numbers live in `src/constants.js`.
-- Other files import from it. No hardcoded paths or numbers elsewhere.
+- All paths, defaults, ratios, device profiles and magic numbers live in `src/constants.js` or `src/constants/<module>.js` (module tuning values, no env).
+- `src/constants.js` re-exports every `src/constants/*.js` file. Other files import only from `src/constants.js`. No hardcoded paths or numbers elsewhere.
 - Never log or write secrets.
 
 ## Naming
@@ -68,7 +68,7 @@ Implement v1 in this order. One step = one commit.
 2. `src/constants.js`, `src/utils/*`
 3. `src/cli.js`, `src/pipeline.js` (stages as stubs)
 4. `src/config/load.js`
-5. `src/auth/*`, `pnpm login`
+5. `src/auth/*`, `pnpm run login`
 6. `src/audio/*` (folder, cache, ElevenLabs, tags)
 7. `src/record/browser.js`, `capture.js`, `overlay.js`, `cursor.js`
 8. `src/record/actions.js`, `modifiers.js`, `run.js`, `timeline.json`
@@ -76,14 +76,25 @@ Implement v1 in this order. One step = one commit.
 10. `src/edit/*` voice mix, then zoom, then subtitles, then sounds
 11. `src/frame/*` background + padding, then browser chrome, then PNG/SVG + auto screen, then ratios
 12. `tutorials/example.json`, README usage
+13. `src/inspect/*`, `pnpm inspect`
 
 After each step: run the checks from Workflow, then commit.
+
+## Subagents
+
+- Steps 1–4 are done by the main agent, sequentially. In step 3 the main agent also writes `docs/contracts.md`: every exported function signature per module and the `timeline.json` schema.
+- Steps 5, 6, 7–8, 10 and 11 run in parallel with the `module-builder` subagent, one module folder each.
+- Subagents never commit and never edit outside their folder.
+- The main agent runs `code-reviewer` on each finished module, fixes issues, then commits that module alone.
+- Step 13 can run in parallel with the modules (folder `inspect`).
+- Steps 9 and 12 and the final integration are done by the main agent after all modules are committed.
+- If two modules need a shared change, the main agent makes it in `constants.js` or `utils/`, commits it first, then continues.
 
 ## Git
 
 - Conventional Commits: `type(scope): short summary`, lowercase, imperative, max 72 chars.
 - Types: `feat`, `fix`, `refactor`, `docs`, `chore`, `test`, `perf`, `style`, `build`.
-- Scope = module folder: `record`, `edit`, `frame`, `audio`, `auth`, `config`, `cli`, `utils`.
+- Scope = module folder: `record`, `edit`, `frame`, `audio`, `auth`, `config`, `cli`, `utils`, `inspect`, `tutorials`.
 - Examples:
   - `feat(audio): add elevenlabs fallback with cache`
   - `fix(record): wait for selector before zoom`
@@ -100,15 +111,15 @@ After each step: run the checks from Workflow, then commit.
 ```bash
 pnpm make <tutorial> --lang ar --frame teal --ratio 9:16
 pnpm record <tutorial> --lang ar
-pnpm edit <tutorial> --lang ar
+pnpm run edit <tutorial> --lang ar
 pnpm frame <tutorial> --lang ar --frame teal --ratio 1:1
-pnpm login
+pnpm run login
 pnpm make <tutorial> --lang ar --dry
 ```
 
 ## Git-ignored
 
-`.env`, `auth.json`, `.cache/`, `build/`, `output/`, `audio/`, `video/`, `node_modules/`
+`.env`, `auth.json`, `.cache/`, `build/`, `output/`, `audio/`, `assets/`, `video/`, `node_modules/`
 
 ## Permissions
 
